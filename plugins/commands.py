@@ -14,6 +14,7 @@ from TechVJ.util.file_properties import get_name, get_hash, get_media_file_size
 logger = logging.getLogger(__name__)
 BATCH_FILES = {}
 join_db = JoinReqs
+CHANNEL_BTN = [[InlineKeyboardButton("🎬 Join Our Movie Channel 🍿", url="https://t.me/psgmovieshub")]]
 @Client.on_message(filters.command("start") & filters.incoming)
 async def start(client, message):
     try:
@@ -162,6 +163,14 @@ async def start(client, message):
         )
         return
     data = message.command[1]
+    if data.startswith("getfile-"):
+        from plugins.pm_filter import auto_filter
+        query_text = data.split("-", 1)[1].replace("-", " ").strip()
+        if query_text:
+            message.text = query_text
+            reply_msg = await client.send_message(message.from_user.id, f"<b><i>Searching For {query_text} 🔍</i></b>", reply_to_message_id=message.id)
+            await auto_filter(client, query_text, message, reply_msg, True)
+            return
     if data.split("-", 1)[0] == "VJ":
         user_id = int(data.split("-", 1)[1])
         vj = await referal_add_user(user_id, message.from_user.id)
@@ -508,9 +517,9 @@ async def start(client, message):
                     return
             if STREAM_MODE == True:
                 button = [[InlineKeyboardButton('sᴛʀᴇᴀᴍ ᴀɴᴅ ᴅᴏᴡɴʟᴏᴀᴅ', callback_data=f'generate_stream_link:{file_id}')]]
-                reply_markup=InlineKeyboardMarkup(button)
+                reply_markup=InlineKeyboardMarkup(button + CHANNEL_BTN)
             else:
-                reply_markup = None
+                reply_markup = InlineKeyboardMarkup(CHANNEL_BTN)
             msg = await client.send_cached_media(
                 chat_id=message.from_user.id,
                 file_id=file_id,
@@ -566,9 +575,9 @@ async def start(client, message):
             return
     if STREAM_MODE == True:
         button = [[InlineKeyboardButton('sᴛʀᴇᴀᴍ ᴀɴᴅ ᴅᴏᴡɴʟᴏᴀᴅ', callback_data=f'generate_stream_link:{file_id}')]]
-        reply_markup=InlineKeyboardMarkup(button)
+        reply_markup=InlineKeyboardMarkup(button + CHANNEL_BTN)
     else:
-        reply_markup = None
+        reply_markup = InlineKeyboardMarkup(CHANNEL_BTN)
     msg = await client.send_cached_media(
         chat_id=message.from_user.id,
         file_id=file_id,
