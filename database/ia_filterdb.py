@@ -12,14 +12,19 @@ sec_client = MongoClient(SEC_FILE_DB_URI)
 sec_db = sec_client[DATABASE_NAME]
 sec_col = sec_db[COLLECTION_NAME]
 def strip_prefix(file):
-    if file and str(file.get('file_name', '')).startswith('@VJ_Bots '):
-        file['file_name'] = file['file_name'][len('@VJ_Bots '):]
+    if file:
+        name = str(file.get('file_name', ''))
+        if name.startswith('@VJ_Bots '):
+            name = name[len('@VJ_Bots '):]
+        if not name.startswith('@psgmovieshub '):
+            name = '@psgmovieshub ' + name
+        file['file_name'] = name
     return file
 async def save_file(media):
     """Save file in the database."""
     file_id = unpack_new_file_id(media.file_id)
     file_name = clean_file_name(media.file_name)
-    new_file_name = file_name
+    new_file_name = f"@psgmovieshub {file_name}"
     file = {
         'file_id': file_id,
         'file_name': new_file_name,
