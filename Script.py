@@ -205,9 +205,16 @@ Nᴀᴍᴇ - {}"""
 𝗡𝗮𝗺𝗲 <b>: {}</b>
 
 𝗠𝗲𝘀𝘀𝗮𝗴𝗲 <b>: {}</b>"""
-    CAPTION = """<b>📂 ғɪʟᴇɴᴀᴍᴇ : {file_name}
+    CAPTION = """📂 ғɪʟᴇɴᴀᴍᴇ : {file_name}
 
-<b>⚙️ sɪᴢᴇ : {file_size}</b>""" 
+⚙️ sɪᴢᴇ : {file_size}
+
+Join us! ❤️‍🔥❤️‍🔥❤️‍🔥
+➠https://t.me/+cVM8Y2FOToExZmE1
+➠@psgmovieshub
+➠https://t.me/+Jvihjk0hlipkM2Jl
+
+⚡️ Powered by PSG"""
     IMDB_TEMPLATE_TXT = """
 <b>Query: {qurey}
 
