@@ -14,17 +14,18 @@ sec_col = sec_db[COLLECTION_NAME]
 def strip_prefix(file):
     if file:
         name = str(file.get('file_name', ''))
-        if name.startswith('@VJ_Bots '):
-            name = name[len('@VJ_Bots '):]
-        if not name.startswith('@psgmovieshub '):
-            name = '@psgmovieshub ' + name
+        for old in ('@VJ_Bots ', '@psgmovieshub '):
+            if name.startswith(old):
+                name = name[len(old):]
+        if not name.startswith('@psgmovieshub1 '):
+            name = '@psgmovieshub1 ' + name
         file['file_name'] = name
     return file
 async def save_file(media):
     """Save file in the database."""
     file_id = unpack_new_file_id(media.file_id)
     file_name = clean_file_name(media.file_name)
-    new_file_name = f"@psgmovieshub {file_name}"
+    new_file_name = f"@psgmovieshub1 {file_name}"
     file = {
         'file_id': file_id,
         'file_name': new_file_name,
