@@ -14,7 +14,7 @@ from TechVJ.util.file_properties import get_name, get_hash, get_media_file_size
 logger = logging.getLogger(__name__)
 BATCH_FILES = {}
 join_db = JoinReqs
-CHANNEL_BTN = [[InlineKeyboardButton("🎬 Join Our Movie Channel 🍿", url="https://t.me/psgmovieshub")]]
+CHANNEL_BTN = [[InlineKeyboardButton("🎬 Join Our Movie Channel 🍿", url="https://t.me/+Jvihjk0hlipkM2Jl")]]
 @Client.on_message(filters.command("start") & filters.incoming)
 async def start(client, message):
     try:
