@@ -211,8 +211,11 @@ Nᴀᴍᴇ - {}"""
 
 Join us! ❤️‍🔥❤️‍🔥❤️‍🔥
 ➠https://t.me/+cVM8Y2FOToExZmE1
-➠@psgmovieshub
+➠https://t.me/+n39mbhUfq_U4MGE9
 ➠https://t.me/+Jvihjk0hlipkM2Jl
+1. https://t.me/+ypS1UIrxzGYxNDZl
+2. https://t.me/+uF5e-X8FQ1RkMGI1
+3. https://t.me/+gdOMWfyd0Xo2NmI1
 
 ⚡️ Powered by PSG"""
     IMDB_TEMPLATE_TXT = """
